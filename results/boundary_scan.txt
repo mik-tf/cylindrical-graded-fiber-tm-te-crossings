@@ -1,0 +1,32 @@
+Adversarial Boundary-Hypothesis Scan
+Paper: cylindrical-graded-fiber-tm-te-crossings
+Date: 2026-12-30
+Status: PASS
+
+1. Theorem 1.1 (Active-core fundamental splitting, m = 1)
+   - Hypothesis: b, d > 0; f : [0, 1] -> [0, inf) bounded, nonincreasing, nonzero on a subinterval; R_f = ess sup {r : f(r) > 0} in (0, 1].
+   - Boundary case 1 (R_f < 1, truncated step f = 1_[0, a], 0 < a < 1):
+     f is nonconstant on [0, 1] yet constant on its active core [0, a]. Lemma 2.1 yields w(s) = y_1(s) y_1'(s)/s = 0 on [a, 1], so the Stieltjes jump of 1/eps at r = a contributes zero. Piecewise-linear finite-element checks in results/verify.txt confirm agreement with V_c = j_{0,m}/a within discretization error for a in {0.3, 0.5, 0.8}.
+   - Boundary case 2 (step profile f = 1_[0, 1], R_f = 1):
+     1/eps constant on [0, 1]; Theorem 1.1 gives equality V_c(TM_01) = V_c(TE_01) = j_{0,1}. Confirmed numerically in results/verify.txt (max |TM - TE| < 1e-10).
+   - Boundary case 3 (nonincreasing requirement violated):
+     Non-monotone ring profile f(r) = max(0, 1 - 4(r - 0.5)^2) or increasing f(r) = r^2 breaks nonnegativity of d(1/eps); Theorem 1.1 explicitly restricts to nonincreasing f >= 0.
+   - Boundary case 4 (f = 0 identically or null-set support):
+     Excluded by "nonzero on a subinterval", ensuring R_f > 0 and compact positive-definite mass form on the orthogonal complement of the null-support subspace.
+
+2. Theorem 1.2 (All-index exact 2m - 2 crossings in two-step cores)
+   - Hypothesis: c in (0, 1), a in (0, 1), b, d > 0 (h_TM = (b+d)/(b+dc) > 1), m >= 1.
+   - Boundary case 1 (c -> 0^+):
+     Reduces to truncated step 1_[0, a] where h_TM = (b+d)/b > 1 still gives exact equality V_c = j_{0,m}/a (no crossings, degenerate). Excluded by c in (0, 1).
+   - Boundary case 2 (c -> 1^-):
+     Reduces to uniform core f = 1 where h_TM -> 1 and Delta_m(a) -> 0 identically. Excluded by c in (0, 1).
+   - Boundary case 3 (a -> 0^+ and a -> 1^-):
+     Lemma 3.3 proves x_m(a) -> 0 as a -> 0^+ and x_m(a) -> j_{0,m} as a -> 1^-; Lemma 3.2 gives Delta_m(a) < 0 near both endpoints for every m >= 1. Verified across a in [0.02, 0.98] for m = 1..4 and d/b in {0.2, 1.0, 4.0}.
+   - Boundary case 4 (m = 1):
+     2m - 2 = 0 crossings, m - 1 = 0 positive windows, strictly negative throughout (0, 1), consistent with Theorem 1.1.
+   - Boundary case 5 (d/b -> 0^+ or d/b -> inf):
+     h_TM = (1 + d/b)/(1 + (d/b) c) remains strictly > 1 for every d/b > 0, preserving all 2m - 2 crossing radii a_{m,k} identically.
+
+3. Lemma 3.1, Lemma 3.2, Lemma 3.3, and Witness (a = 1/2, c = 99/100, b = d = 1)
+   - Hypothesis: non-simultaneous vanishing of (J_1(Va), V J_0(Va)) and (D_1(w,a), w D_0(w,a)), strict monotonicity of L -> x_m^2(L), and witness inequalities 625 < 16*99, 90000 < 961*99, 8100 < 100*99.
+   - Algebraic elimination, homotopy sign, finite crossing count, and witness brackets proved in Lean 4 (CylindricalFiber, 8 theorems, 0 sorry, standard axioms); finite Bessel partial-sum bounds and integer inequalities certified in zero-libm C99 alongside analytical tail and Sturm arguments (1 control + 7/7 rejected sabotage mutants, -O0 == -O2 == UBSan).

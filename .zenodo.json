@@ -1,0 +1,31 @@
+{
+  "title": "Fundamental TE/TM cutoff splitting in cylindrical graded-index fibers and exact 2m - 2 crossings in two-step cores",
+  "version": "1.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/mik-tf/cylindrical-graded-fiber-tm-te-crossings",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ],
+  "description": "<p>We analyze the azimuthal cutoff eigenvalues V_c(TE_0m) and V_c(TM_0m) at the cladding light line of a nonmagnetic cylindrical optical fiber with permittivity eps(r) = b + d f(r) (b, d &gt; 0, f &gt;= 0 bounded, nonincreasing, zero for r &gt; 1, nonzero on a subinterval). First, we prove that V_c(TM_01) &lt;= V_c(TE_01) with strict inequality if and only if 1/eps is not constant almost everywhere on the active core [0, R_f] of f. Second, for two-step cores f = 1_[0,a] + c 1_{(a,1]} (0 &lt; c &lt; 1), every mode index m &gt;= 1, and every contrast d/b &gt; 0, we prove that TM_0m - TE_0m has exact count 2m - 2 contrast-independent simple zeros on (0, 1) with alternating signs starting and ending negative, creating m - 1 reversal windows that persist under smooth monotone mollifications at interior points for fixed m. Analytical comparisons together with Lean 4 (CylindricalFiber), zero-libm C99 rational sums, and 30-digit mpmath checks support the theorems and the witness a = 1/2, c = 99/100, b = d = 1.</p>",
+  "creators": [
+    {
+      "name": "Perreault, Michaël",
+      "orcid": "https://orcid.org/0009-0003-0017-7658",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": [
+    "cylindrical optical fibers",
+    "graded-index waveguides",
+    "azimuthal TE and TM modes",
+    "Bessel zero interlacing",
+    "Sturm-Liouville comparison",
+    "mode-order reversal"
+  ],
+  "language": "eng"
+}

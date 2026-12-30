@@ -1,0 +1,8 @@
+'CylindricalFiber.two_interface_elimination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylindricalFiber.two_interface_fixed_point_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylindricalFiber.homotopy_sign_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylindricalFiber.homotopy_sign_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylindricalFiber.ordered_crossing_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylindricalFiber.rational_witness_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylindricalFiber.witness_mode1_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylindricalFiber.witness_mode3_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]

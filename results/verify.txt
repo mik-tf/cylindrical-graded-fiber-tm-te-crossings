@@ -1,0 +1,48 @@
+=== High-Precision Pure-Python Verification ===
+
+--- 1. Step-index and Truncated Step-index Checks ---
+Step f=1: max |TE - j0| = 2.864e-03, max |TM - TE| < 1e-10 (PASS)
+Truncated step 1_[0,0.3]: max |TE - j0/a| = 3.921e-02, max |TM - TE| = 6.494e-05
+Truncated step 1_[0,0.5]: max |TE - j0/a| = 8.467e-03, max |TM - TE| = 1.326e-05
+Truncated step 1_[0,0.8]: max |TE - j0/a| = 2.067e-03, max |TM - TE| = 2.039e-06
+
+--- 2. Theorem 1.1: Active-Core Splitting (m=1) ---
+  parabolic 1-r^2                       : TE_01=3.518075, TM_01=3.266325, TM_01-TE_01=-0.251750
+  quartic 1-r^4                         : TE_01=2.999573, TM_01=2.840021, TM_01-TE_01=-0.159552
+  linear 1-r                            : TE_01=4.381585, TM_01=4.039304, TM_01-TE_01=-0.342281
+  gaussian exp(-2r^2)-exp(-2)           : TE_01=4.647399, TM_01=4.283950, TM_01-TE_01=-0.363449
+  truncated parabolic (support [0,0.6]) : TE_01=5.863540, TM_01=5.443963, TM_01-TE_01=-0.419577
+  Stieltjes identity check (parabolic): LHS=-1.70645210, RHS=-1.70651390, rel_err=3.622e-05
+  150 random 10-bin nonincreasing profiles: ALL satisfy TM_01 < TE_01 (max TM_01/TE_01 = 0.99170267)
+
+--- 3. Theorem 1.2: Exact 2m - 2 Crossings & Contrast Independence (mpmath 30 digits) ---
+  m=2, k=1 (j0,1): a* = 0.2989794109046049, max|TM - z_k/a| across d/b in {0.2,1,4} = 4.4e-22
+  m=2, k=2 (j1,1): a* = 0.5427968104219709, max|TM - z_k/a| across d/b in {0.2,1,4} = 2.37e-22
+  m=3, k=1 (j0,1): a* = 0.1747868085927855, max|TM - z_k/a| across d/b in {0.2,1,4} = 1.32e-21
+  m=3, k=2 (j1,1): a* = 0.3000564835361754, max|TM - z_k/a| across d/b in {0.2,1,4} = 8.47e-22
+  m=3, k=3 (j0,2): a* = 0.4919692097833921, max|TM - z_k/a| across d/b in {0.2,1,4} = 3.05e-22
+  m=3, k=4 (j1,2): a* = 0.6947794490718155, max|TM - z_k/a| across d/b in {0.2,1,4} = 3.05e-22
+  m=4, k=1 (j0,1): a* = 0.1234153565892802, max|TM - z_k/a| across d/b in {0.2,1,4} = 1.93e-21
+  m=4, k=2 (j1,1): a* = 0.2071662569971458, max|TM - z_k/a| across d/b in {0.2,1,4} = 9.15e-22
+  m=4, k=3 (j0,2): a* = 0.3257856055656581, max|TM - z_k/a| across d/b in {0.2,1,4} = 1.52e-21
+  m=4, k=4 (j1,2): a* = 0.4434952744488647, max|TM - z_k/a| across d/b in {0.2,1,4} = 3.05e-22
+  m=4, k=5 (j0,3): a* = 0.6021630889061688, max|TM - z_k/a| across d/b in {0.2,1,4} = 1.02e-22
+  m=4, k=6 (j1,3): a* = 0.7710757459719507, max|TM - z_k/a| across d/b in {0.2,1,4} = 3.05e-22
+  TE sweep complete.
+  TM sweep d/b=0.2 complete.
+  TM sweep d/b=1.0 complete.
+  TM sweep d/b=4.0 complete.
+  Sweep across a in [0.02, 0.98] for d/b in {0.2, 1.0, 4.0}: exact counts (0, 2, 4, 6) and alternating (-,+,-,...) signs verified!
+
+--- 4. Smooth Monotone Profile Sign Persistence (m=2, 3, 4) ---
+  m=2 smooth (delta=0.004) at window midpoints [0.149, 0.421, 0.771]: signs=[-1, 1, -1], diffs=[-0.42658, 0.22624, -0.23637]
+  m=3 smooth (delta=0.004) at window midpoints [0.087, 0.237, 0.396, 0.593, 0.847]: signs=[-1, 1, -1, 1, -1], diffs=[-0.40926, 0.24467, -0.33003, 0.23039, -0.22378]
+  m=4 smooth (delta=0.004) at window midpoints [0.062, 0.165, 0.266, 0.385, 0.523, 0.687, 0.886]: signs=[-1, 1, -1, 1, -1, 1, -1], diffs=[-0.39797, 0.25055, -0.36818, 0.25532, -0.28818, 0.22478, -0.2184]
+
+--- 5. Rational Reversal Witness (a=1/2, c=99/100, b=d=1) ---
+  m=1: TE=2.41533466392, TM=2.41221373133, TM-TE=-0.00312093259
+  m=2: TE=5.53230124123, TM=5.53386812435, TM-TE=0.00156688312
+  m=3: TE=8.67810554281, TM=8.67587819972, TM-TE=-0.00222734309
+  x_2(1/2) = 2.766150620616425 in (2.5, 3/sqrt(0.99)=3.01511344578 < 3.1)
+
+ALL VERIFICATION CHECKS PASSED

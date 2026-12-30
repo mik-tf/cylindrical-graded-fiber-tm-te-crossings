@@ -1,0 +1,29 @@
+=== Compiling C99 certifier (-O0, -O2, UBSan) ===
+=== Checking zero FMA instructions (objdump -d) and zero libm symbols (nm -u) ===
+FMA=0 check: O0_fma=0 O2_fma=0
+Zero external math/libm symbols confirmed.
+SHA256 O0:    ea228217113f1a9e6c2410257fbfa75fff81d8cb248a1b6d419f29259d49cfce
+SHA256 O2:    ea228217113f1a9e6c2410257fbfa75fff81d8cb248a1b6d419f29259d49cfce
+SHA256 UBSan: ea228217113f1a9e6c2410257fbfa75fff81d8cb248a1b6d419f29259d49cfce
+-O0 == -O2 == UBSan byte-identical SHA-256: ea228217113f1a9e6c2410257fbfa75fff81d8cb248a1b6d419f29259d49cfce
+PASS [J0(5/2) < 0]: S_10(25/16) pos=0x13691542757bccb6d97a31 < neg=0x13fd6cf8e78e8979c58c40 (den=0xbf9f54100000000000000)
+PASS [J0(5) < 0]:   S_10(25/4) pos=0xa20de64cf970b4071 < neg=0xa42e671e8cac1a310
+PASS [J0(6) > 0]:   S_9(9/1) pos=0x408fd94c8d1 > neg=0x404611f2489
+PASS [J0(8) > 0]:   S_15(16/1) pos=0x12e8386131e379f7e400000 > neg=0x12e455e0ea122efe4000000
+PASS [J0(9) < 0]:   S_16(81/4) pos=0x3055ed5e9e1273249204675b87726cd01 < neg=0x3057f8bd2dbf0da0215ab3e3c36f7c400
+PASS [2J1(x)/x > 0 on (0,3.1]]: P_3(961/400) pos=0x32d89b2c0 > neg=0x2c8c40341
+PASS [J1(4) < 0]:   P_6(4/1) pos=0x862f00 < neg=0x880200
+PASS [Witness m=1]: 625 < 16 * 99 = 1584 => 0 < x_1(1/2) < 2 < j_{0,1}
+PASS [Witness m=2]: 90000 < 961 * 99 = 95139 => 5/2 < x_2(1/2) < 3/sqrt(0.99) < 31/10 in (j_{0,1}, j_{1,1})
+PASS [Witness m=3]: 8100 < 100 * 99 = 9900 => j_{1,1} < 4 < x_3(1/2) < 5 < j_{0,2}
+PASS [Witness signs]: TM_01 < TE_01, TM_02 > TE_02, TM_03 < TE_03 all certified
+=== Running Paired Control + Sabotage Mutation Self-Tests ===
+  [Control] valid certificate: PASS
+  [Mutant 1] flipped J0(5/2) sign: REJECTED (expected)
+  [Mutant 2] wrong Leibniz parity N=9 for upper bound: REJECTED (expected)
+  [Mutant 3] tight failed bracket 30/10 (90000 < 89100): REJECTED (expected)
+  [Mutant 4] reversed witness sign TM_02 < TE_02: REJECTED (expected)
+  [Mutant 5] out-of-range x=4.0 (z=4) in P_3: REJECTED (expected)
+  [Mutant 6] flipped J0(9) sign: REJECTED (expected)
+  [Mutant 7] tight failed mode-3 bracket 9/2 (8100 < 8019): REJECTED (expected)
+SELFTEST PASS: 1 control passed, 7/7 sabotaged mutants rejected.

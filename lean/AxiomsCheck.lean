@@ -1,0 +1,10 @@
+import CylindricalFiber
+
+#print axioms CylindricalFiber.two_interface_elimination
+#print axioms CylindricalFiber.two_interface_fixed_point_converse
+#print axioms CylindricalFiber.homotopy_sign_neg
+#print axioms CylindricalFiber.homotopy_sign_pos
+#print axioms CylindricalFiber.ordered_crossing_count
+#print axioms CylindricalFiber.rational_witness_bracket
+#print axioms CylindricalFiber.witness_mode1_bracket
+#print axioms CylindricalFiber.witness_mode3_bracket

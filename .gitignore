@@ -1,0 +1,11 @@
+.build/
+*.pdf
+!figures/*.pdf
+!intro/figures/*.pdf
+!cylindrical-graded-fiber-tm-te-crossings.pdf
+!intro/intro.pdf
+__pycache__/
+*.pyc
+.DS_Store
+lean/.lake/
+lean/_ChallengeMatch.lean
