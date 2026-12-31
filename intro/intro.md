@@ -2,7 +2,7 @@
 title: "Why Higher Modes Swap Places in Graded-Index Optical Fibers"
 author: "Michaël Perreault"
 description: "A plain-language companion explaining why cylindrical graded-index optical fibers split the fundamental TE_01 and TM_01 mode cutoffs and produce exact 2m - 2 contrast-independent polarization crossings for every higher radial mode."
-date: "2026-12-30"
+date: "2026-12-31"
 format: "article"
 toc: false
 mainfont: "Latin Modern Roman"
@@ -29,7 +29,7 @@ Michaël Perreault, ORCID 0009-0003-0017-7658, Independent researcher.
 
 **Keywords.** cylindrical optical fibers, graded-index waveguides, TE and TM modes, cutoff crossings, Bessel zeros.
 
-*Version 1.0, 2026-12-30. Preprint. CC BY 4.0.*
+*Version 1.0.1, 2026-12-31. DOI: [10.5281/zenodo.25837374](https://doi.org/10.5281/zenodo.25837374). Preprint. CC BY 4.0.*
 
 # When a step-index tie breaks {#sec.intro}
 

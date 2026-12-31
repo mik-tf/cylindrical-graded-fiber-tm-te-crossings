@@ -2,9 +2,11 @@
 
 Michaël Perreault (ORCID 0009-0003-0017-7658), Independent researcher
 
-Version 1.0, 2026-12-30.
+Version 1.0.1, 2026-12-31.
 
-(DOI to be added)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25837374.svg)](https://doi.org/10.5281/zenodo.25837374)
+
+(DOI: [10.5281/zenodo.25837374](https://doi.org/10.5281/zenodo.25837374))
 
 Exact spectral analysis, 30-digit `mpmath` verification, zero-libm C99 rational certification, and Lean 4 formalization for azimuthal TE/TM cutoffs in nonmagnetic cylindrical graded-index optical fibers.
 

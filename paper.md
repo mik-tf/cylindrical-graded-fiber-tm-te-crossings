@@ -2,7 +2,7 @@
 title: "Fundamental TE/TM cutoff splitting in cylindrical graded-index fibers and exact 2m - 2 crossings in two-step cores"
 author: "Michaël Perreault"
 description: "We prove that for 3D cylindrical graded-index optical fibers with bounded nonincreasing permittivity, the fundamental cutoff satisfies TM_01 <= TE_01 with strictness iff 1/eps is not constant a.e. on the active core, and in two-step cores TM_0m - TE_0m has exact count 2m - 2 contrast-independent simple zeros and m - 1 reversal windows for every mode m >= 1."
-date: "2026-12-30"
+date: "2026-12-31"
 format: "article"
 toc: false
 mainfont: "Latin Modern Roman"
@@ -35,7 +35,7 @@ Michaël Perreault, ORCID 0009-0003-0017-7658, Independent researcher.
 
 **MSC 2020.** 34B24, 34L15, 78A50, 35Q60.
 
-*Version 1.0, 2026-12-30. Preprint. CC BY 4.0.*
+*Version 1.0.1, 2026-12-31. DOI: [10.5281/zenodo.25837374](https://doi.org/10.5281/zenodo.25837374). Preprint. CC BY 4.0.*
 
 # Introduction {#sec.intro}
 
@@ -378,7 +378,7 @@ Two scope boundaries apply to these results. First, the theorems treat azimuthal
 
 # Code and data {#sec.code}
 
-The code and data are archived at https://github.com/mik-tf/cylindrical-graded-fiber-tm-te-crossings; the archived DOI is added in version 1.0.1.
+The code and data are archived at https://github.com/mik-tf/cylindrical-graded-fiber-tm-te-crossings (DOI: 10.5281/zenodo.25837374).
 
 The Python verification suite (`code/verify.py`, `code/run_all.py`), the zero-libm C99 integer rational certifier (`code/certify_fiber_crossings.c`, `code/replay.sh`), the Lean 4 formalization (`lean/Challenge.lean`, `lean/CylindricalFiber/`), the figure generators (`figures/make_figures.py`, `intro/figures/make_figures.py`), and all verification logs (`results/`) accompany this manuscript. To reproduce all numerical, C99, and Lean checks:
 ```bash
